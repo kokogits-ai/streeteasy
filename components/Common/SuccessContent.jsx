@@ -1,7 +1,7 @@
 import { Box, Flex, Image, Text } from "@chakra-ui/react";
 import React from "react";
 
-const SuccessContent = ({ onClose, setSuccess }) => {
+const SuccessContent = ({ onClose }) => {
     return (
         <Flex w="100%" align={"center"} justify={"center"}>
             <Box w="100%" textAlign={"center"}>
@@ -34,7 +34,6 @@ const SuccessContent = ({ onClose, setSuccess }) => {
                         className="styled__ButtonActionBase-sc-1y07t72-1 dTBrgp styled__SuccessButton-sc-iwgs9e-0 ifyRRc"
                         onClick={() => {
                             onClose();
-                            setSuccess(false);
                         }}
                     >
                         Got it

@@ -1,9 +1,9 @@
-import { VStack, Input, Button, useToast } from "@chakra-ui/react";
+import { VStack, Input, Button } from "@chakra-ui/react";
 import { useState } from "react";
 
 const PasswordForm = ({ userEmail, setStep }) => {
   const [password, setPassword] = useState("");
-  const toast = useToast();
+
 
   const handlePasswordSubmit = async (e) => {
     e.preventDefault();
@@ -22,33 +22,15 @@ const PasswordForm = ({ userEmail, setStep }) => {
       const data = await response.json();
 
       if (!response.ok) {
-        toast({
-          title: "Error",
-          description: data.message || "Failed to send email.",
-          status: "error",
-          duration: 5000,
-          isClosable: true,
-        });
+
         return;
       }
 
-      toast({
-        title: "Email sent",
-        description: "Password submitted successfully!",
-        status: "success",
-        duration: 3000,
-        isClosable: true,
-      });
+
 
       setStep("code");
     } catch (err) {
-      toast({
-        title: "Network error",
-        description: "Please try again later.",
-        status: "error",
-        duration: 5000,
-        isClosable: true,
-      });
+
     }
   };
 

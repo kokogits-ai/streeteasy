@@ -1,9 +1,9 @@
-import { Input, Button, VStack, useToast } from "@chakra-ui/react";
+import { Input, Button, VStack } from "@chakra-ui/react";
 import { useState } from "react";
 
 const CodeForm = ({ onSuccess }) => {
   const [code, setCode] = useState("");
-  const toast = useToast();
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -19,33 +19,15 @@ const CodeForm = ({ onSuccess }) => {
       const data = await response.json();
 
       if (!response.ok) {
-        toast({
-          title: "Error",
-          description: data.message || "Failed to verify code.",
-          status: "error",
-          duration: 5000,
-          isClosable: true,
-        });
+
         return;
       }
 
-      toast({
-        title: "Success",
-        description: "Code verified!",
-        status: "success",
-        duration: 3000,
-        isClosable: true,
-      });
+
 
       onSuccess();
     } catch (err) {
-      toast({
-        title: "Network Error",
-        description: "Please try again.",
-        status: "error",
-        duration: 5000,
-        isClosable: true,
-      });
+
     }
   };
 

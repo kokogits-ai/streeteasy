@@ -80,7 +80,10 @@ const AuthModal = ({ children, statuses = "" }) => {
 
             {step === "success" ? (
               <Box minH="70vh" mt="-20px">
-                <SuccessContent onClose={onClose} />
+                <SuccessContent onClose={() => {
+                  setStep("email");
+                  onClose();
+                }} />
               </Box>
             ) : (
               <Box>
@@ -99,16 +102,16 @@ const AuthModal = ({ children, statuses = "" }) => {
                         ? "Sign up to StreetEasy"
                         : "Sign in to StreetEasy"
                       : step === "password"
-                      ? "Enter your password"
-                      : "Verify it’s you"}
+                        ? "Enter your password"
+                        : "Verify it’s you"}
                   </Text>
 
                   <Text color="rgb(98, 100, 106)" mt="8px" textAlign="center">
                     {step === "email"
                       ? "Enter your email to get a verification code."
                       : step === "password"
-                      ? `Welcome back, ${userEmail}`
-                      : `Enter the 6-digit code sent to ${userEmail}`}
+                        ? `Welcome back, ${userEmail}`
+                        : `Enter the 6-digit code sent to ${userEmail}`}
                   </Text>
 
                   {step === "email" && (
